@@ -281,3 +281,21 @@ Apache License 2.0 — see [`LICENSE`](LICENSE), copyright 2026 Terrynce White.
 See [`NOTICE`](NOTICE) for attribution notices,
 [`CITATION.cff`](CITATION.cff) for a ready-made software citation, and
 [`ATTRIBUTION.md`](ATTRIBUTION.md) for what the license requires and does not require.
+
+## Related terms
+
+OpenLine uses its own vocabulary for these ideas. This section maps it to the standard authorization vocabulary so readers coming from that literature can find this work. The mappings are bridges, not claims that OpenLine implements those standards.
+
+- **Receiver-owned authorization** — the system receiving an agent's request decides what the agent may do, not the agent's vendor. In XACML 3.0 terms, the receiver acts as the policy enforcement point (PEP) and policy decision point (PDP) in front of the protected resource; in OAuth 2.0 (RFC 6749) terms, it acts as the resource server that enforces access to its own resources. The owner who grants authority and the receiver who enforces it are distinct parties.
+
+- **Portable authority** — the Wallet carries owner-signed mandates and revocation history across providers, so authority survives replacing the model. In standard vocabulary this is the capability / bearer-token family: delegable, attenuable credentials in the style of macaroons (NDSS 2014), ZCAP-LD authorization capabilities, and GNAP (RFC 9635) grants. Portability is not free: new authorizations stop immediately, but in-flight tokens live to their 60s TTL by default.
+
+- **Delegated authority** — what OpenLine calls a "mandate": an owner delegates bounded authority to an agent, and the receiver checks it before acting. This is the same delegator-delegate-receiver triangle as OAuth 2.0 (RFC 6749) resource owner, client, and resource server.
+
+- **Signed action receipts** — the Receiver Gate returns a signed `ALLOWED` or `STOPPED` receipt for each decision, including refusals. The receipt is signed by the receiver, recording its own decision. A signed receipt proves who attested to what and whether the record was altered; it does not prove the recorded event was true.
+
+- **Tamper-evident audit trail and non-repudiation** — a collection of signed receipts is the artifact these terms would apply to: tamper-evidence (Schneier-Kelsey 1999; RFC 6962) means post-capture alteration is detectable, and non-repudiation (ISO/IEC 13888) means durable, third-party-verifiable evidence binding a named party to a decision. The tamper-evidence mechanism for OpenLine receipts is not documented in the audited record, and the full non-repudiation evidence lifecycle (certificate chain, revocation status at signing time, trusted timestamp) has not been demonstrated. Neither property is claimed as established here.
+
+- **Agent accountability** — receipts supply evidence that could support accountability (answerability to a forum with possible consequences), but a log alone is not accountability, and no forum has accepted OpenLine evidence in a dispute.
+
+Full treatment: White, Terrynce, "Receiver-Owned Authority for AI Agents: Portable Mandates, Receiver Enforcement, and Verifiable Receipts", Paper I v1.0, 2026-10-07. https://doi.org/10.5281/zenodo.23219814
